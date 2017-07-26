@@ -1,4 +1,4 @@
-# Details about the Slack widget.
+# Details about the Slack widget
 
 
 ## DataBraid - Slack App - User Stories
