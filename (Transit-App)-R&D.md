@@ -2,7 +2,7 @@
 
 ## APIs we are still deciding on 
 
-Relevant APIs for the Transit widget. No decision yet on which ones we will use.
+Relevant APIs for the Transit widget. 
 
 
 ### Google maps directions
