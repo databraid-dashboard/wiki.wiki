@@ -9,6 +9,8 @@ Relevant APIs for the Transit widget.
 
 https://developers.google.com/maps/
 
+More specifically [Google Maps Directions API](https://developers.google.com/maps/documentation/directions/)
+
 - directions with multiple transportation modes
 - Travel times
 
@@ -16,8 +18,6 @@ https://developers.google.com/maps/
 ### BART
 
 https://www.bart.gov/schedules/developers/api
-
-More specifically [Google Maps Directions API](https://developers.google.com/maps/documentation/directions/)
 
 - Real time arrivals
 - delay advisories
