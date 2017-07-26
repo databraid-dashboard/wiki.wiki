@@ -17,6 +17,8 @@ https://developers.google.com/maps/
 
 https://www.bart.gov/schedules/developers/api
 
+More specifically [Google Maps Directions API](https://developers.google.com/maps/documentation/directions/)
+
 - Real time arrivals
 - delay advisories
 - Schedule notices, advisories, fare calculations
