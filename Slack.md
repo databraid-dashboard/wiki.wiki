@@ -19,7 +19,7 @@ User roles: Admin, general User
 - As an Admin, I should be able to set the Slack credentials for the channel.
 - As an Admin, I should be able to select which Slack channel to display.
 
-### stretch
+### Stretch
 - As a user, I should be able to see the widget cycle through multiple channels when multiple are set.
 - As a user, I should be able to select which channel to view at a given moment when multiple are set.
 - As an Admin, I should be able to enter multiple channels and credentials to display.
