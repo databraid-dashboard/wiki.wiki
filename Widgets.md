@@ -1,5 +1,5 @@
 ## Widgets:
 
-- Slack 
-- Navigation
-- GitHub
+- [Slack]
+- [Navigation]
+- [GitHub]
