@@ -1,8 +1,8 @@
 # Research
 
-## APIs
+## APIs we are still deciding on 
 
-Relevant APIs for the Transit widget.
+Relevant APIs for the Transit widget. No decision yet on which ones we will use.
 
 
 ### Google maps directions
@@ -24,4 +24,10 @@ https://www.bart.gov/schedules/developers/api
 - Schedule notices, advisories, fare calculations
 - Real time estimates by platform, including direction and car length
 - Station information
+
+
+## APIs we have decided to use 
+
+
+## APIs we have decided to NOT use 
 
