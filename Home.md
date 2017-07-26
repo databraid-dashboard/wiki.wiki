@@ -2,5 +2,3 @@
 
 Welcome to the Databraid wiki!
 
-## TOC
-
