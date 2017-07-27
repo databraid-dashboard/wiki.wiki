@@ -25,9 +25,15 @@ https://www.bart.gov/schedules/developers/api
 
 
 ### 511.org API
+
+http://511.org/developers/list/apis/
+
 - traffic and transit alerts, advisories, and announcements
 
 ### Uber
+
+https://developer.uber.com/
+
 - Time and price estimates
 - request a ride
 
