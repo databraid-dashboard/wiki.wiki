@@ -1,4 +1,34 @@
+# MVP Tech stack
+
+### Frontend:
+- React
+- Redux
+- Materialize
+- Local Storage
+  localForage? (https://github.com/localForage/localForage)
+
+### Backend:
+- Node
+- Express
+- Node.js Client for Google Maps Services (https://github.com/googlemaps/google-maps-services-js)
+- PostgreSQL? (not for MVP)
+
+### 3rd Party APIs
+- Google Directions API
+  - https://developers.google.com/maps/documentation/directions/
+  - https://developers.google.com/maps/documentation/directions/intro#DirectionsRequests
+
+### API endpoints:
+- /directions?origin=ORGIN&destination=DESTINATION&time=TIME&mode=TRANSIT_MODE
+  - returns segmented directions (legs) with times for each
+  - origin: defaults to user's location
+  - destination: address
+  - time: defaults to now
+  - mode: driving, walking, bicycling, transit[departure_time || arrival_time]
+
+
 # Research
+
 
 ## APIs we are still deciding on 
 
@@ -42,4 +72,5 @@ https://developer.uber.com/
 
 
 ## APIs we have decided to NOT use 
+
 
