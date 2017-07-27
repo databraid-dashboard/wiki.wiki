@@ -20,10 +20,16 @@ More specifically [Google Maps Directions API](https://developers.google.com/map
 https://www.bart.gov/schedules/developers/api
 
 - Real time arrivals
-- delay advisories
-- Schedule notices, advisories, fare calculations
 - Real time estimates by platform, including direction and car length
 - Station information
+
+
+### 511.org API
+- traffic and transit alerts, advisories, and announcements
+
+### Uber
+- Time and price estimates
+- request a ride
 
 
 ## APIs we have decided to use 
