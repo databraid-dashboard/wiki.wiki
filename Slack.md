@@ -7,16 +7,17 @@ phase 1, version 1
 User roles: Admin, general User
 
 ### General User
+- As a user, I want to be able to sign into slack when the widget first loads.
 - As a user, I want to be able to see the current messages for a given slack channel.
 - As a user, I want to be able to scroll through the previous n messages.
 - As a user, I want to be able to see the channel's name.
 - As a user, I want to see what the general sentiment of the channel is at a glance.
 
 ### Admin
-- As an Admin, I should be able to set the Slack credentials for the channel.
 - As an Admin, I should be able to select which Slack channel to display.
 
 ### Stretch
+- As an Admin, I should be able to set and store the Slack credentials for the channel.
 - As a user, I should be able to see the widget cycle through multiple channels when multiple are set.
 - As a user, I should be able to select which channel to view at a given moment when multiple are set.
 - As a user, I should be able to see the contributing factors to the sentiment analysis results.
