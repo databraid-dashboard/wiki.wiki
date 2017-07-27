@@ -11,17 +11,16 @@ User roles: Admin, general User
 - As a user, I want to be able to scroll through the previous n messages.
 - As a user, I want to be able to see the channel's name.
 - As a user, I want to see what the general sentiment of the channel is at a glance.
-- As a user, I should be able to see the contributing factors to the sentiment analysis results.
 
 ### Admin
-- As an admin, I should be able to set filters on what portion of the channel's messages and responses are used in the sentiment analysis either by date or by last n messages or by user(s).
-
 - As an Admin, I should be able to set the Slack credentials for the channel.
 - As an Admin, I should be able to select which Slack channel to display.
 
 ### Stretch
 - As a user, I should be able to see the widget cycle through multiple channels when multiple are set.
 - As a user, I should be able to select which channel to view at a given moment when multiple are set.
+- As a user, I should be able to see the contributing factors to the sentiment analysis results.
 - As an Admin, I should be able to enter multiple channels and credentials to display.
 - As an Admin, I should be able to specify the order of channels to cycle through when multiple are set.
 - As an Admin, I should be able to set the amount of time between each channel's display when multiple channels are set.
+- As an admin, I should be able to set filters on what portion of the channel's messages and responses are used in the sentiment analysis either by date or by last n messages or by user(s).
