@@ -64,3 +64,21 @@ if time to update (every 1 to 5 minutes):
         remove unwanted stuff based on user preferences 
         reduce temp list to have just top two options
 ```
+
+# Developer Tasks
+
+- Each, get a [Google API key](https://developers.google.com/maps/documentation/directions/get-api-key).
+
+- Scaffold an Express server in the API GitHub repo. ('Hello world' endpoint response). 
+
+- Scaffold a React app in the SPA GitHub repo. (Show 'Hello world' from server). 
+
+- Setup Redux for the React App. 
+
+- Server route '/api/v1/' to show list of available endpoints. 
+
+- Server route '/api/v1/directions' setup.
+
+- Set up [APIDocs](http://apidocjs.com/) for 
+
+- Write function for Google API (NodeJS) fetch. Will need 'from', 'to', 'time'
