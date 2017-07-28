@@ -17,6 +17,8 @@ Before the Databraid Slack Widget can be used on the dashboard, a few things nee
 ## New Message Process
 This describes what happens when a new message is posted to the channel.
 
+<img width="833" alt="screen shot 2017-07-28 at 2 51 21 pm" src="https://user-images.githubusercontent.com/22224664/28737652-5f22e038-73a4-11e7-8abb-f2d7a6756d76.png">
+
 * In the regular Slack application, a user posts a new message to the channel.
 * The Internal Slack App sees that a new message has been posted and fires off the event to the specified webhook on the Databraid-Slack-api.  
 * The server receives the new event and records it in the database.
