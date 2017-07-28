@@ -67,3 +67,19 @@ The sentiment for all the sentences in the document.
 
 ### object(Sentiment)
 See above (for individual sentences instead of the whole document though)
+
+
+## Client Setup
+1. Create an account with Google Cloud Platform (enter personal info. including billing)
+2. Create a project in your account
+3. Enable the Cloud Natural Language API
+  * API Manager → Library → ‘Natural Language API’ → ‘Enable API’
+4. Authenticate to the Cloud Natural Language API service from your code
+  * You should obtain:
+    * Service account key file (in JSON) 
+      * API Manager → Credentials → ‘Create Credentials’ → Service account key
+        * Service account key: Instead of having a simple API key pop-up on your screen to copy and paste, using a service account gives you a JSON file that you have to save immediately to the machine that the application is running on. This is the identity file to authenticate your application from your computer/server.
+      * GOOGLE_APPLICATION_CREDENTIALS environment variable
+        * `export GOOGLE_APPLICATION_CREDENTIALS=/path/to/service_account.json`
+5. Authenticate to your service account
+  * `gcloud auth activate-service-account --key-file=service-account-key-file`
