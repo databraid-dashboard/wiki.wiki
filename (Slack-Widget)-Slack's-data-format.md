@@ -25,15 +25,26 @@
   api_app_id: 'A6H3XCD9U',
   event: 
    { type: 'message',
-     user: 'U6FMJ3J3Z',
-     text: 'Test again',
-     ts: '1501627071.787488',
+     message: 
+      { type: 'message',
+        user: 'U6FMJ3J3Z',
+        text: 'Test again again',
+        edited: [Object],
+        ts: '1501627071.787488' },
+     subtype: 'message_changed',
+     hidden: true,
      channel: 'C6DUVSW3A',
-     event_ts: '1501627071.787488' },
+     previous_message: 
+      { type: 'message',
+        user: 'U6FMJ3J3Z',
+        text: 'Test again',
+        ts: '1501627071.787488' },
+     event_ts: '1501627115.801046',
+     ts: '1501627115.801046' },
   type: 'event_callback',
   authed_users: [ 'U6FMJ3J3Z' ],
-  event_id: 'Ev6GN0GEHZ',
-  event_time: 1501627071 }
+  event_id: 'Ev6HLYA4EA',
+  event_time: 1501627115 }
 ```
 
 ## Dispatched Event Sample Data
