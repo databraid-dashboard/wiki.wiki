@@ -46,7 +46,7 @@ At this point, you'll move to your local server.  It is assumed you have at leas
 
     ![image](https://user-images.githubusercontent.com/22224664/28880795-ef4055b0-775a-11e7-86fc-c62e867bdee1.png)
 
-    _In the terminal, you will see..._
+    _In the terminal, you will see something like..._
 
     ![image](https://user-images.githubusercontent.com/22224664/28880883-3899fda6-775b-11e7-9374-a22b132e3563.png)
 
@@ -61,9 +61,13 @@ At this point, you'll move to your local server.  It is assumed you have at leas
 
     _The verification server is now listening at the URL: http://:::3000/slack/events_
 
-5. On the Slack App configuration page under the "Event Subscriptions" section, toggle the slider to turn on the subscriptions and put the ngrok'd URL with the full path into the field for "RequestURL".  It should automatically attempt to verify the site and - assuming you did everything right - will.  Then save your changes.
+5. On the Slack App configuration page under the "Event Subscriptions" section, toggle the slider to turn on the subscriptions and put the ngrok'd URL with the full path into the field for "RequestURL".  It should automatically attempt to verify the site and - assuming you did everything right - will.  
 
     ![image](https://user-images.githubusercontent.com/22224664/28881960-a556d0a6-775e-11e7-94c7-e969ac91078b.png)
+
+6. Now (still on the Slack App "Event Subscriptions" section), add an subscription to the Team events portion.  We'll have it listen for __message.channels__.  Be sure to click on the "Save changes" button when done.
+
+    ![image](https://user-images.githubusercontent.com/22224664/28897241-b046de6c-7794-11e7-84cd-94ac10dcfa88.png)
 
 6. Shut down the verification server on 3000.  It has served its purpose and may now be cast aside with disdain like a greasy hamburger wrapper.
 
