@@ -1,4 +1,4 @@
-This instruction set relies heavily on Slack's demo [here](https://medium.com/slack-developer-blog/enhancing-slacks-events-api-7535827829ab).
+This instruction set relies heavily on Slack's demos [here](https://medium.com/slack-developer-blog/enhancing-slacks-events-api-7535827829ab) and [here](https://api.slack.com/tutorials/app-creation-and-oauth).
 
 ## Local Setup
 This is the process we successfully used to build out an initial, functional app which can be authorized by a Slack user and which will then push events to our server's webhook when a message is posted or edited on any of a team's channels.
@@ -70,9 +70,22 @@ At this point, you'll move to your local server.  It is assumed you have at leas
 ### Set up OAuth connection
 To set up OAuth 2.0 with Slack, we'll need to add Slack's pre-built button to our page and configure some things so that a user will be able to see the button on our widget, click it, sign in with slack and be redirected to our widget which passes us a verification token.
 
-1. Build new html for the button and add to route.
-- set redirect URL
-- set scopes?  Or was this done automatically?
+1. Go [here](https://api.slack.com/docs/slack-button#add_the_slack_button) and use the tool to get html to build a new file for the button and add to route.  Select the correct App name and use 'bot' as the scope. Copy the resulting html into the new file. We'll rip off the slack demo and call it _add_to_slack.html_.
+
+    ![image](https://user-images.githubusercontent.com/22224664/28884671-adc5fc68-7767-11e7-9570-236a71741cfb.png)
+
+2. Supply the newly-created html file to the base route you will use.  We will set ours at `/slack/auth`.
+
+    ```javascript
+    router.get('/auth', (req, res) =>{
+        res.sendFile(__dirname + '../assets/html/add_to_slack.html');
+    });
+    ```
+
+3. In the Slack App page, go to the _OAuth & Permissions_ section and enter a new URL into the _Redirect URLs_ area by clicking on the "Add a new Redirect URL" button, then entering a new URL to handle the redirect (we will use `/slack/auth/redirect`), then click on the "Add" button and finally the "Save URLs" button.
+
+    ![image](https://user-images.githubusercontent.com/22224664/28885065-3fd7d71a-7769-11e7-9fe9-f9d678646785.png)
+
 
 ### Setup push connection
 - set RequestURL (outgoing webhook)
