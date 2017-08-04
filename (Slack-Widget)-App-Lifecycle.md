@@ -27,3 +27,8 @@ This describes what happens when a new message is posted to the channel.
 * The server saves the sentiment value in the database.
 * Redis is somehow triggered to push the new data to the client (???)
 * The client displays the new message on the widget.
+
+#### Newer flowchart
+
+![image](https://user-images.githubusercontent.com/22224664/28987909-4423cda0-7922-11e7-9814-2b615142c427.png)
+
