@@ -28,7 +28,6 @@ This describes what happens when a new message is posted to the channel.
 * Redis is somehow triggered to push the new data to the client (???)
 * The client displays the new message on the widget.
 
-#### Newer flowchart
+#### Backend Flowchart
 
-![image](https://user-images.githubusercontent.com/22224664/28987909-4423cda0-7922-11e7-9814-2b615142c427.png)
-
+![image](https://user-images.githubusercontent.com/22224664/29038035-ef5b69f0-7b5a-11e7-8f26-392f48e2363e.png)
