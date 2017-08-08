@@ -1,11 +1,13 @@
 This instruction set relies heavily on Slack's demos [here](https://medium.com/slack-developer-blog/enhancing-slacks-events-api-7535827829ab) and [here](https://api.slack.com/tutorials/app-creation-and-oauth).
 
+__Note: These instructions were originally written using ngrok. We then changed to localtunnel.  As a consequence, the instruuctions describe the correct localtunnel setup but the screenshots show ngrok URLs.  Just pretend they are the correct localtunnel URLs.__
+
 ## Local Setup
 This is the process we successfully used to build out an initial, functional app which can be authorized by a Slack user and which will then push events to our server's webhook when a message is posted or edited on any of a team's channels.
 
 __What you will need:__
 - A built express server
-- [ngrok](https://ngrok.com/)
+- [localtunnel](https://localtunnel.github.io/www/) _(This will be installed via `npm`.  No need to download this from the link.)_ or [ngrok](https://ngrok.com/)
 - Slack's [slack-verify](https://www.npmjs.com/package/@slack/events-api) utility. _(This will be installed via `npm`.  No need to download this from the link.)_
 - [Postman](https://www.getpostman.com/)
 - [dotenv](https://www.npmjs.com/package/dotenv) _(This will be installed via `npm`.  No need to download this from the link.)_
@@ -38,11 +40,9 @@ At this point, you'll move to your local server.  It is assumed you have at leas
     });
     ```
 
-2. Next, you'll set up the localhost route to be accessible from an outside URL using https.  For this, we will use the [ngrok](https://ngrok.com/) utility.  This is free.  Download the utility and unzip it somewhere nice.  Then run it using the route and `localhost` port you will need.  We will be using port 3000.  (`ngrok http 3000`).  This will launch a forwarding service and a monitoring screen with some relevant info displayed.  The only one we care about is the mapping from the `https` URL to the localhost port.  __Note: If you close `ngrok`, you'll have to redo some of these steps when you restart it since it will issue you a new subdomain.  Better not to do it if you don't have to.__
+2. Next, you'll set up the localhost route to be accessible from an outside URL using https.  For this, we will use [localtunnel](https://localtunnel.github.io/www/). (_You may also use [ngrok](https://ngrok.com/) which is purportedly more stable and may have more features, but does not have the capability of supplying a consistent subdomain unless you pay them money.  This can make things more of a pain than it needs to be._) Install the application as a dev dependency using npm (`npm install -D localtunnel`).  Then, open a new terminal window and run it using the `localhost` port and subdomain you will need.  We will be using port 8000 and a subdomain of __databraid__.  (`lt --port=8000 --subdomain=databraid`).  This will launch a forwarding service which needs to stay up and running.  Now, you may access your localhost at that port using an external URL from anywhere at `databraid.localtunnel.me`.
 
-    ![image](https://user-images.githubusercontent.com/22224664/28880559-4eac142c-775a-11e7-8a64-3e6bbade4518.png)
-
-3. Now the route above using port 3000 is accessible to the outside world and appears to be an https site.  You can test this by starting the express server and pointing Postman to the `https` site listed in the `ngrok` monitoring screen appended with the RequestURL path (`/slack/events`) Send a `POST` request with something in the body.  If everything is connected right, you should see that body logged in the server's console.
+3. Now the route above using port 8000 is accessible to the outside world and appears to be an https site.  You can test this by starting the express server and pointing Postman to the `https` site listed above appended with the RequestURL path (`databraid.localtunnel.me/slack/events`) Send a `POST` request with something in the body.  If everything is connected right, you should see that body logged in the server's console.
 
     ![image](https://user-images.githubusercontent.com/22224664/28880795-ef4055b0-775a-11e7-86fc-c62e867bdee1.png)
 
@@ -52,14 +52,14 @@ At this point, you'll move to your local server.  It is assumed you have at leas
 
 4. With the URL established, we now need to verify it with the Slack App.  To do this, we will need a slack utility called `slack-verify`.  Add it to your server as a dev-dependency like so `npm i -D @slack/events-api`.  Once installed, you should be able to see the `slack-verify` utility in your express server at `node_modules/.bin/slack-verify`.
     - Go to the Slack App configuration and fetch the _Verification Token_ value.  
-    - Shut down the express server on 3000 if it is running and use the `slack-verify`utility as described below to start a server on port 3000. 
-        - `./node_modules/.bin/slack-verify --token <token> --path=/slack/events --port=3000` 
+    - Shut down the express server on 8000 if it is running and use the `slack-verify`utility as described below to start a server on port 8000. 
+        - `./node_modules/.bin/slack-verify --token <token> --path=/slack/events --port=8000` 
         - Use your token after the `--token` flag.  
         - Omitting the path and/or the port flags will default to those values so - y'know - whatever.
 
     The server should now be running. It should state something like...
 
-    _The verification server is now listening at the URL: http://:::3000/slack/events_
+    _The verification server is now listening at the URL: http://:::8000/slack/events_
 
 5. On the Slack App configuration page under the "Event Subscriptions" section, toggle the slider to turn on the subscriptions and put the ngrok'd URL with the full path into the field for "RequestURL".  It should automatically attempt to verify the site and - assuming you did everything right - will.  
 
@@ -69,7 +69,7 @@ At this point, you'll move to your local server.  It is assumed you have at leas
 
     ![image](https://user-images.githubusercontent.com/22224664/28897241-b046de6c-7794-11e7-84cd-94ac10dcfa88.png)
 
-6. Shut down the verification server on 3000.  It has served its purpose and may now be cast aside with disdain like a greasy hamburger wrapper.
+6. Shut down the verification server on 8000.  It has served its purpose and may now be cast aside with disdain like a greasy hamburger wrapper.
 
 ### Set up OAuth connection
 To set up OAuth 2.0 with Slack, we'll need to add Slack's pre-built button to our page and configure some things so that a user will be able to see the button on our widget, click it, sign in with slack and be redirected to our widget which passes us a verification token.
