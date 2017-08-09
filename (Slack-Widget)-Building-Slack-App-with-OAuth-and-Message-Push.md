@@ -95,10 +95,12 @@ To set up OAuth 2.0 with Slack, we'll need to add Slack's pre-built button to ou
 
 To see the working product in action, you should be able to do the following:
 
-    1. Start the express server listening on port 8000 (if not already running).
-    2. Start the localtunnel service to map `https://databraid.localtunnel.me` to `localhost:8000` (if not already running).
-    3. Point a browser window to `https://databraid.localtunnel.me/slack/auth` to see the Slack login button.
-    4. Click it and sign in with slack.
-    5. Get redirected back to `https://databraid.localtunnel.me/slack/auth/redirect`. 
-    6. Go the the slack channel and enter a new message.
-    7. View the contents of the event object in your console window.
+1. Start the express server listening on port 8000 (if not already running).
+2. Start the localtunnel service to map `https://databraid.localtunnel.me` to `localhost:8000` (if not already running).
+3. Point a browser window to `https://databraid.localtunnel.me/slack/auth` to see the Slack login button.
+4. Click it and sign in with slack.
+5. Get redirected back to `https://databraid.localtunnel.me/slack/auth/redirect`. 
+6. Go the the slack channel and enter a new message.
+7. View the contents of the event object in your console window.
+
+Of course, this is just a proof-of-concept.  The URLs/endpoints and other things may need to change to accommodate the finished product. 
