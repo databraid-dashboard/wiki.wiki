@@ -5,11 +5,11 @@ The slack widget for the Databraid Dashboard is capable of displaying near real 
 
 ### Wiki pages related to the Slack Widget:
 
-[App Lifecycle]((Slack-Widget)-App-Lifecycle)
+[Phase 1, Sprint 1 Deliverables]((Slack-Widget)-Phase-1-Sprint-1-Deliverables)
+
+[Message Lifecycle]((Slack-Widget)-Message-Lifecycle)
 
 [Building Slack App with OAuth and pushing Message]((Slack-Widget)-Building-Slack-App-with-OAuth-and-Message-Push)
-
-[Phase 1, Sprint 1 Deliverables]((Slack-Widget)-Phase-1-Sprint-1-Deliverables)
 
 [Sentiment Analysis (Google NLP API)]((Slack-Widget)-Sentiment-Analysis-(Google-NLP-API))
 
