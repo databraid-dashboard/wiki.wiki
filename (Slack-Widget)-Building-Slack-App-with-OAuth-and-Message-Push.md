@@ -40,9 +40,9 @@ At this point, you'll move to your local server.  It is assumed you have at leas
     });
     ```
 
-2. Next, you'll set up the localhost route to be accessible from an outside URL using https.  For this, we will use [localtunnel](https://localtunnel.github.io/www/). (_You may also use [ngrok](https://ngrok.com/) which is purportedly more stable and may have more features, but does not have the capability of supplying a consistent subdomain unless you pay them money.  This can make things more of a pain than it needs to be._) Install the application as a dev dependency using npm (`npm install -D localtunnel`).  Then, open a new terminal window and run it using the `localhost` port and subdomain you will need.  We will be using port 8000 and a subdomain of __databraid__.  (`lt --port=8000 --subdomain=databraid`).  This will launch a forwarding service which needs to stay up and running.  Now, you may access your localhost at that port using an external URL from anywhere at `databraid.localtunnel.me`.
+2. Next, you'll set up the localhost route to be accessible from an outside URL using https.  For this, we will use [localtunnel](https://localtunnel.github.io/www/). (_You may also use [ngrok](https://ngrok.com/) which is more stable and may have more features, but does not have the capability of supplying a consistent subdomain unless you pay them money.  Not having a consistent subdomain can make things more of a pain than it needs to be._) Install the application as a dev dependency using npm (`npm install -D localtunnel`).  Then, open a new terminal window and run it using the `localhost` port and subdomain you will need.  We will be using port 8000 and a subdomain of __databraid__.  (`lt --port=8000 --subdomain=databraid`).  This will launch a forwarding service which needs to stay up and running.  Now, you may access your localhost at that port using an external URL from anywhere at `databraid.localtunnel.me`.
 
-3. Now the route above using port 8000 is accessible to the outside world and appears to be an https site.  You can test this by starting the express server and pointing Postman to the `https` site listed above appended with the RequestURL path (`databraid.localtunnel.me/slack/events`) Send a `POST` request with something in the body.  If everything is connected right, you should see that body logged in the server's console.
+3. Now the route above using port 8000 is accessible to the outside world and appears to be an https site.  You can test this by starting the express server and pointing Postman to the `https` site listed above appended with the RequestURL path (`https://databraid.localtunnel.me/slack/events`) Send a `POST` request with something in the body.  If everything is connected right, you should see that body logged in the server's console.
 
     ![image](https://user-images.githubusercontent.com/22224664/28880795-ef4055b0-775a-11e7-86fc-c62e867bdee1.png)
 
@@ -55,7 +55,7 @@ At this point, you'll move to your local server.  It is assumed you have at leas
     - Shut down the express server on 8000 if it is running and use the `slack-verify`utility as described below to start a server on port 8000. 
         - `./node_modules/.bin/slack-verify --token <token> --path=/slack/events --port=8000` 
         - Use your token after the `--token` flag.  
-        - Omitting the path and/or the port flags will default to those values so - y'know - whatever.
+        - Omitting the path and/or the port flags will default `/slack/events` and port `3000` ...so - y'know - whatever.
 
     The server should now be running. It should state something like...
 
@@ -81,6 +81,7 @@ To set up OAuth 2.0 with Slack, we'll need to add Slack's pre-built button to ou
 2. Supply the newly-created html file to the base route you will use.  We will set ours at `/slack/auth`.
 
     ```javascript
+    // in the slack route
     router.get('/auth', (req, res) =>{
         res.sendFile(__dirname + '../assets/html/add_to_slack.html');
     });
@@ -90,10 +91,14 @@ To set up OAuth 2.0 with Slack, we'll need to add Slack's pre-built button to ou
 
     ![image](https://user-images.githubusercontent.com/22224664/28885065-3fd7d71a-7769-11e7-9fe9-f9d678646785.png)
 
-
-### Setup push connection
-- set RequestURL (outgoing webhook)
-- update authorization on slack.com
-- test posting a message to a channel and seeing in console
-
 ## Walkthrough of finished product
+
+To see the working product in action, you should be able to do the following:
+
+    1. Start the express server listening on port 8000 (if not already running).
+    2. Start the localtunnel service to map `https://databraid.localtunnel.me` to `localhost:8000` (if not already running).
+    3. Point a browser window to `https://databraid.localtunnel.me/slack/auth` to see the Slack login button.
+    4. Click it and sign in with slack.
+    5. Get redirected back to `https://databraid.localtunnel.me/slack/auth/redirect`. 
+    6. Go the the slack channel and enter a new message.
+    7. View the contents of the event object in your console window.
