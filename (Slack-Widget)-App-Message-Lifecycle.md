@@ -1,5 +1,3 @@
-Intended to keep track of both the things that will need to be done to set the app up for the dashboard as well as the event flow when a new message is posted to the channel.
-
 ## Initial Setup
 
 Before the Databraid Slack Widget can be used on the dashboard, a few things need to happen.
@@ -19,7 +17,7 @@ This describes what happens when a new message is posted to the channel.
 
 ![image](https://user-images.githubusercontent.com/22224664/29038197-adace26c-7b5b-11e7-98c3-0b240be40560.png)
 
-_Prior a message being posted, a Slack App must be built in Slack and installed in the Slack Team. Additionally, a web socket has been established between the server and the client to watch for incoming data to the client._
+_Prior to a message being posted, a Slack App must be built in Slack and installed in the Slack Team. Additionally, a web socket has been established between the server and the client to watch for incoming data to the client._
 
 * In the regular Slack application, a user posts a new message to the channel.
 * The Internal Slack App sees that a new message has been posted and fires off the event to the specified webhook on the Databraid-Slack-api.  
