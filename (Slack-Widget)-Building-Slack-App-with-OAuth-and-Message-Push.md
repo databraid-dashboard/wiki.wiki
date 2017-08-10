@@ -1,6 +1,6 @@
 This instruction set relies heavily on Slack's demos [here](https://medium.com/slack-developer-blog/enhancing-slacks-events-api-7535827829ab) and [here](https://api.slack.com/tutorials/app-creation-and-oauth).
 
-__Note: These instructions were originally written using ngrok. We then changed to localtunnel.  As a consequence, the instruuctions describe the correct localtunnel setup but the screenshots show ngrok URLs.  Just pretend they are the correct localtunnel URLs.__
+__Note: These instructions were originally written using ngrok. We then changed to localtunnel.  As a consequence, the instructions describe the correct localtunnel setup but the screenshots show ngrok URLs.  Just pretend they are the correct localtunnel URLs.__
 
 ## Local Setup
 This is the process we successfully used to build out an initial, functional app which can be authorized by a Slack user and which will then push events to our server's webhook when a message is posted or edited on any of a team's channels.
@@ -69,7 +69,17 @@ At this point, you'll move to your local server.  It is assumed you have at leas
 
     ![image](https://user-images.githubusercontent.com/22224664/28897241-b046de6c-7794-11e7-84cd-94ac10dcfa88.png)
 
-6. Shut down the verification server on 8000.  It has served its purpose and may now be cast aside with disdain like a greasy hamburger wrapper.
+7. Once the subscriptions changes are saved, you should see a yellow warning at the top of the slack page stating that it needs further authorization to make it all work.  
+
+    ![image](https://user-images.githubusercontent.com/22224664/29176174-f3d16cae-7d9f-11e7-95fe-6a21739b9611.png)
+
+    Click on that link and authorize the new permission scopes.
+
+    ![image](https://user-images.githubusercontent.com/22224664/29176303-4bcca9aa-7da0-11e7-8dca-c3407f5d88ad.png)
+
+    What I _think_ is happening here is that the Slack App build site is trying to be very helpful.  Because you added some events to your subscription list for which you do not have permission scopes explicitly listed, it prompts you to add them so everything can work smoothly.
+
+8. Shut down the verification server on 8000.  It has served its purpose and may now be cast aside with disdain like a greasy hamburger wrapper.
 
 ### Set up OAuth connection
 To set up OAuth 2.0 with Slack, we'll need to add Slack's pre-built button to our page and configure some things so that a user will be able to see the button on our widget, click it, sign in with slack and be redirected to our widget which passes us a verification token.
