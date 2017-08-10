@@ -3,15 +3,17 @@
 Both of these applications perform essentially the same job.  They securely expose your localhost at a given port to the outside world as an `https` URL.  Very useful.
 
 For our purposes, both may be used.  However, there are two major differences between them (when you are using free versions):
-1. _ngrok_ is far more stable.  I had it running for days without an issue.  However, you cannot get a consistent subdomain unless you pay them at least $60/yr.  That is to say, the first time you map a URL to your localhost at, say, port 8000, you might receive
+1. __ngrok__ is far more stable.  I had it running for days without an issue.  However, you cannot get a consistent subdomain unless you pay them at least $60/yr.  That is to say, the first time you map a URL to your localhost at, say, port 8000, you might receive
+
     - `https://n5hsrd.ngrok.io -> localhost:8000`
 
     However, if you have to shut it down and then start it again later, you'll have to use a new and different subdomain such as
-    _ `https://pPma78.ngrok.io -> localhost:8000`
+
+    - `https://pPma78.ngrok.io -> localhost:8000`
     
     This means that you'll have to go through all the place where the URL is referenced including the 2 URLs plugged into the Slack App and alter them, then go through the process of re-verifying the new URL with the Slack App.  That is a pain in the ass.
 
-2. Using _localtunnel_ alleviates the changing subdomain issue since it allows you to request which subdomain you wish to use for free.  So now every time you want to launch the tunneling service to your localhost port, it can always be, say, 
+2. Using __localtunnel__ alleviates the changing subdomain issue since it allows you to request which subdomain you wish to use for free.  So now every time you want to launch the tunneling service to your localhost port, it can always be, say, 
     - `https://databraid.localtunnel.me`
 
     However, localtunnel is not terribly stable.  It goes down.  Often.  So you need to constantly be monitoring the terminal in which you have it running.  The nice thing is it takes only a moment to start up again and you need not mess around with changing anything.
