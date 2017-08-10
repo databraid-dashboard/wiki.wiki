@@ -1,5 +1,8 @@
 ## Actual Data
-### Message posted to channel
+
+### Data received from Event API push from the Slack App
+
+#### Message posted to channel
 (Note no message ID)
 ```javascript
 { token: 'EePz7yauzl1u7csGwe3TgZAl',
@@ -17,7 +20,7 @@
   event_id: 'Ev6GN0GEHZ',
   event_time: 1501627071 }
 ```
-### Same message as above edited 
+#### Same message as above edited 
 (Since no message ID, might need to utilize timestamp?)
 ```javascript
 { token: 'EePz7yauzl1u7csGwe3TgZAl',
@@ -46,7 +49,33 @@
   event_id: 'Ev6HLYA4EA',
   event_time: 1501627115 }
 ```
-### User list response from web API call of `users.list`
+
+#### Reaction Added
+This requires the _reaction_added_ Team Event to be subscribed to in the Slack App.  In the below sample, the `reaction` key within the `event` object describes which reaction was applied.
+
+```javascript
+{ token: 'gLifsV1xdQf3wyihcSTTG3kE',
+   team_id: 'T6EJM120J',
+   api_app_id: 'A6HU27SB1',
+   event: 
+    { type: 'reaction_added',
+      user: 'U6FMJ3J3Z',
+      item: 
+       { type: 'message',
+         channel: 'C6DUVSW3A',
+         ts: '1502369796.649453' },
+      reaction: 'motor_boat',
+      item_user: 'U6FMJ3J3Z',
+      event_ts: '1502370238.860773' },
+   type: 'event_callback',
+   authed_users: [ 'U6FMJ3J3Z' ],
+   event_id: 'Ev6LNSMLTD',
+   event_time: 1502370238
+}
+```
+### Data received in body of Web API call from server
+
+#### User list response from web API call of `users.list`
 
 Returned data from hitting `https://slack.com/api/users.list?token=xoxp-**********************************`
 
@@ -99,7 +128,7 @@ _All but 1 user removed from data below in the interest of space._
 }
 
 ```
-### Channel list response from web API call of `channels.list`
+#### Channel list response from web API call of `channels.list`
 
 Returned data from hitting `https://slack.com/api/channels.list?token=xoxp-**********************************`
 
