@@ -38,7 +38,9 @@
 Method | Path | body | success | error | response | Notes
 --- | --- | --- | --- | --- | --- | ---
 GET | `/messages` | _empty_ OR {lastId: n} | 200 | 404 | array of messages | If the body is empty, this will return all messages within window (e.g. - last 1000), otherwise it will return all messages with an ID greated than that provided.
-GET | `/score` | filter params | 200 | 404 | {scorefilter params} | This is related to the stretch goal, only.
+GET | `/channels` | _empty_ | 200 | 404 | array of channels | 
+GET | `/users` | _empty_ | 200 | 404 | array of objects containing users and avatar urls | 
+GET | `/scores` | filter params | 200 | 404 | {scorefilter params} | This is related to the stretch goal, only. Will return an array of objects containing score-related info by timestamps to be graphed.
 POST | `/slack/events` | event data from Slack (see [example](https://github.com/databraid-dashboard/wiki/wiki/(Slack-Widget)-Slack's-data-format)) | 200 | 500 | _none_ | This is where the Slack App will push events to.
 POST | `/slack/auth` | User authentication | 200 | 404 | _none_ | This is where users will go to begin OAuth process.
 POST | `/slack/auth/redirect` | Slack data supplied as query params: ?code=xxx | 200 | 404 | response values as query params: ?code=xxx&client_id=xxx&client_secret=xxx&redirect_uri=xxx | On successful grant of Access key, this is where Slack's OAuth process will redirect browser.
