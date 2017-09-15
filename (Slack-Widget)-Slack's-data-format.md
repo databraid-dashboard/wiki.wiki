@@ -1,4 +1,5 @@
 ## Actual Data
+Note that if you are using these as the request body in, say, a Postman mock-up, be sure to only use double quotes.
 
 ### Data received from Event API push from the Slack App
 
